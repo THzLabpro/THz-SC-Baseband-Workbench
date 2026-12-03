@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "profile": "47dr_16qam_loopback",
+  "waveform": {
+    "architecture": "single_complex_stream",
+    "modulation_order": 16,
+    "master_sample_rate_hz": 4900000000,
+    "awg_sample_rate_hz": 9800000000,
+    "up_candidates": [
+      20
+    ],
+    "selected_up": 20,
+    "rolloff": 0.15,
+    "rrc_span_symbols": 8,
+    "periodic_rrc": true,
+    "if_center_hz": 0,
+    "sync_length_symbols": 127,
+    "sync_repeats": 2,
+    "training_symbols": 256,
+    "pilot_interval_symbols": 32,
+    "guard_symbols": 16,
+    "ldpc_blocks_per_frame": 1,
+    "frame_repetitions": 1,
+    "frame_padding_symbols": 0,
+    "uncoded_payload_bit_count": 2048,
+    "peak_scale": 0.8,
+    "normalization_mode": "pair_common_final_full_scale",
+    "pair_count": 1,
+    "dac_count": 2,
+    "awg_alignment_samples": 32
+  },
+  "fec": {
+    "enabled": false,
+    "family": "DVB-S2",
+    "frame_type": "normal",
+    "rate_numerator": 9,
+    "rate_denominator": 10,
+    "decoder_max_iterations": 20,
+    "llr_clip": 50
+  },
+  "receiver": {
+    "single_equalizer": "wz_wl_fse_nlms",
+    "single_samples_per_symbol": 2,
+    "iq_coarse_gain_balance": true,
+    "wl_taps": 13,
+    "wl_step_size": 0.12,
+    "wl_passes": 3,
+    "wl_mu_decay": 0.75,
+    "wl_timing_offsets_samples": [
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "joint_track_enabled": true,
+    "joint_track_step_size": 0.05,
+    "pll_alpha": 0.05,
+    "pll_beta": 1e-05,
+    "track_max_error_fraction": 0.55,
+    "track_pilot_acquire_count": 4,
+    "pilot_phase_smoothing": 3,
+    "sync_metric_min": 0.05,
+    "max_abs_sro_ppm": 2000,
+    "sro_interval_consistency_limit_samples": 1.25,
+    "sro_decision_policy": "conservative_ci",
+    "sro_observation_oversample_factor": 8,
+    "square_timing_enabled": true,
+    "reference_payload_policy": "metrics_only"
+  },
+  "simulation": {
+    "payload_pair": "A",
+    "snr_db": 60,
+    "cfo_hz": 0,
+    "sro_ppm": 0,
+    "channel_gain": 1,
+    "image_gain": 0,
+    "iq_gain_imbalance_db": 0,
+    "iq_phase_imbalance_deg": 0,
+    "channel_skew_samples": 0,
+    "time_axis_skew_samples": 0,
+    "prepend_samples": 257,
+    "crop_start_samples": 0,
+    "clip_level": 1.1,
+    "rng_seed": 9001,
+    "capture_repetitions": 2,
+    "segment_padding_samples": 0
+  },
+  "experiment": {
+    "seed_values": [
+      470001
+    ]
+  },
+  "results": {
+    "root": "results",
+    "retention_mode": "compact",
+    "purpose": "student_workbench",
+    "write_results": true
+  }
+}
